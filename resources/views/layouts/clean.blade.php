@@ -22,7 +22,8 @@
     />
     <link rel="stylesheet" href="css/app.css" />
 </head>
-<body>
+{{-- <body> --}}
+<body @isset($cssClass)class="{{ $cssClass }}"@endisset>
 
 @yield('childContent')
 
