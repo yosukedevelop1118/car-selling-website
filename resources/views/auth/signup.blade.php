@@ -1,4 +1,8 @@
+@extends('layouts.clean')
 
+@section('title', 'Signup')
+
+@section('childContent')
 <main>
     <div class="container-small page-login">
         <div class="flex" style="gap: 5rem">
@@ -58,3 +62,4 @@
         </div>
     </div>
 </main>
+@endsection
