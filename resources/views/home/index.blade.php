@@ -1,18 +1,4 @@
 <x-app-layout title="Home Page">
-  @php
-      $color = 'red';
-      $bgColor = 'blue'
-  @endphp
-  <x-card :$color :$bgColor  class="card-rounded">
-  {{-- <x-card :color="$color" :bgColor="$bgColor"> --}}
-    <x-slot:title class="card-header-blue">Card title 1</x-slot:title>
-    Card Content 1
-    <x-slot:footer>Card footer 1</x-slot:footer>
-  </x-card>
-  <x-test-component class="card">
-    Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ea natus iste quos adipisci a corporis, harum nostrum voluptates voluptatem doloribus eos veritatis nobis sunt accusamus culpa. Molestiae eveniet odit illum!
-  </x-test-component>
-
   {{-- Home Slider --}}
   <section class="hero-slider">
     {{-- Carousel wrapper --}}
