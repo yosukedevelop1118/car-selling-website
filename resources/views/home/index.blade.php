@@ -1,9 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Home Page')
-
-
-@section('content')
+<x-app-layout title="Home Page">
   {{-- Home Slider --}}
   <section class="hero-slider">
     {{-- Carousel wrapper --}}
@@ -94,125 +89,20 @@
   {{-- Home Slider --}}
 
   <main>
-    {{-- Find a car form --}}
-    <section class="find-a-car">
-      <div class="container">
-        <form
-          action="/s.html"
-          method="GET"
-          class="find-a-car-form card flex p-medium"
-        >
-          <div class="find-a-car-inputs">
-            <div>
-              <select id="makerSelect" name="maker_id">
-                <option value="">Maker</option>
-              </select>
-            </div>
-            <div>
-              <select id="modelSelect" name="model_id">
-                <option value="" style="display: block">Model</option>
-              </select>
-            </div>
-            <div>
-              <select id="stateSelect" name="state_id">
-                <option value="">State/Region</option>
-              </select>
-            </div>
-            <div>
-              <select id="citySelect" name="city_id">
-                <option value="">City</option>
-              </select>
-            </div>
-            <div>
-              <select name="car_type_id">
-                <option value="">Type</option>
-              </select>
-            </div>
-            <div>
-              <input type="number" placeholder="Year From" name="year_from" />
-            </div>
-            <div>
-              <input type="number" placeholder="Year To" name="year_to" />
-            </div>
-            <div>
-              <input type="number" placeholder="Price From" />
-            </div>
-            <div>
-              <input type="number" placeholder="Price To" />
-            </div>
-            <div>
-              <select>
-                <option value="">Fuel Type</option>
-                <option value="2">Diesel</option>
-                <option value="3">Electric</option>
-                <option value="1">Gasoline</option>
-                <option value="4">Hybrid</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <button type="button" class="btn btn-find-a-car-reset">
-              Reset
-            </button>
-            <button class="btn btn-primary btn-find-a-car-submit">
-              Search
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-    {{-- Find a car form --}}
+    <x-search-form />
+
 
     {{-- New Cars --}}
     <section>
       <div class="container">
         <h2>Latest Added Cars</h2>
         <div class="car-items-listing">
-          <div class="car-item card">
-            <a href="/view.html">
-              <img
-                src="/img/cars/Lexus-RX200t-2016/1.jpeg" 
-                alt=""
-                class="car-item-img rounded-t"
-              />
-            </a>
-            <div class="p-medium">
-              <div class="flex items-center justify-between">
-                <small class="m-0 text-muted">New Jersey</small>
-                <button class="btn-heart">
-                  <svg
-                    xmlns="http://www.3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke-width="1.5"
-                    stroke="currentColor"
-                    style="width: 20px"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"                  />
-                  </svg>
-                </button>
-              </div>
-              <h2 class="car-item-title">2016 - Lexus RX200t</h2>
-              <p class="car-item-price">$25,000</p>
-              <hr />
-              <p class="m-0">
-                <span class="car-item-badge">SUV</span>
-                <span class="car-item-badge">Electric</span>
-              </p>
-            </div>
-          </div>
+          @for($i = 0; $i < 15; $i++)
+           <x-car-item />
+          @endfor
         </div>
       </div>
     </section>
     {{-- New Cars --}}
   </main>
-@endsection
-
-@section('footerLinks')
-  @parent
-  <a href="#">Link3</a>
-  <a href="#">Link4</a>
-@endsection
+</x-app-layout>
