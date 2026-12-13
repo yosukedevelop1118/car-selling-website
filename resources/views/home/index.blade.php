@@ -1,9 +1,4 @@
-@extends('layouts.app')
-
-@section('title', 'Home Page')
-
-
-@section('content')
+<x-app-layout title="Home Page">
   @php
       $color = 'red';
       $bgColor = 'blue'
@@ -157,10 +152,8 @@
     </section>
     {{-- New Cars --}}
   </main>
-@endsection
-
-@section('footerLinks')
-  @parent
-  <a href="#">Link3</a>
-  <a href="#">Link4</a>
-@endsection
+  {{-- <x-slot:footerLinks>
+    <a href="#">Link3</a>
+    <a href="#">Link4</a>
+  </x-slot:footerLinks> --}}
+</x-app-layout>
