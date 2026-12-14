@@ -22,7 +22,7 @@
     crossorigin="anonymous"
     referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="css/app.css" />
+    <link rel="stylesheet" href="/css/app.css" />
 </head>
 {{-- <body> --}}
 <body @if($bodyClass)class="{{ $bodyClass }}"@endif>
@@ -35,6 +35,6 @@
   crossorigin="anonymous"
   referrerpolicy="no-referrer"
 ></script>
-<script src="js/app.js"></script>
+<script src="/js/app.js"></script>
 </body>
 </html>
