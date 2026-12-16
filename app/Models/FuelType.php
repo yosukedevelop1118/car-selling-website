@@ -17,4 +17,6 @@ class FuelType extends Model
     // protected $keyType = 'string';
 
     public $timestamps = false;
+
+    protected $fillable = ['name'];
 }
