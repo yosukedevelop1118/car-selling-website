@@ -10,6 +10,7 @@ class Maker extends Model
 {
     use HasFactory;
 
+
     public $timestamps = false;
 
     protected $fillable = ['name'];
@@ -23,5 +24,6 @@ class Maker extends Model
     {
         return $this->hasMany(\App\Models\Model::class);
     }
+
 
 }
