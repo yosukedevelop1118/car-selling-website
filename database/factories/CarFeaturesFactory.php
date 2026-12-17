@@ -22,7 +22,7 @@ class CarFeaturesFactory extends Factory
         'air_conditioning' => fake()->boolean(),
         'power_windows' => fake()->boolean(),
         'power_door_locks' => fake()->boolean(),
-        'cruise_control' => fake()->boolean(),
+        // 'cruise_control' => fake()->boolean(),
         'bluetooth_connectivity' => fake()->boolean(),
         'remote_start' => fake()->boolean(),
         'gps_navigation' => fake()->boolean(),

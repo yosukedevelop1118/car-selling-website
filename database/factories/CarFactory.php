@@ -32,14 +32,14 @@ class CarFactory extends Factory
             'year' => fake()->year(),
             'price' => ((int)fake()->randomFloat(2, 5, 100))* 1000,
             'vin' => strtoupper(Str::random(length:17)),
-            'migeage' => ((int)fake()->randomFloat(2, 5, 500))* 1000,
+            'mileage' => ((int)fake()->randomFloat(2, 5, 500))* 1000,
             'car_type_id' => CarType::inRandomOrder()->first()->id,
             'fuel_type_id' => FuelType::inRandomOrder()->first()->id,
             'user_id' => User::inRandomOrder()->first()->id,
             'city_id' => City::inRandomOrder()->first()->id,
             'address' => fake()->address(),
             'phone' => function(array $attributes) {
-                User::find($attributes['user_id'])->phone;
+                return User::find($attributes['user_id'])->phone;
             },
             'description' => fake()->text(2000),
             'published_at' => fake()->optional(0.9)
