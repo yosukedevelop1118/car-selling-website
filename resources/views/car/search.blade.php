@@ -35,7 +35,7 @@
                 <div class="search-car-results-wrapper">
                     <div class="search-cars-sidebar">
                         <div class="card card-found-cars">
-                            <p class="m-0">Found <strong>4,568</strong> cars</p>
+                            <p class="m-0">Found <strong>{{ $carCount }}</strong> cars</p>
 
                             <button class="close-filters-button">
                                 <svg
@@ -161,9 +161,12 @@
 
                     <div class="search-cars-results">
                         <div class="car-items-listing">
-                            @for ($i = 0; $i < 15; $i++)
+                            {{-- @for ($i = 0; $i < 15; $i++)
                                 <x-car-item />
-                            @endfor
+                            @endfor --}}
+                            @foreach($cars as $car)
+                            <x-car-item :$car/>
+                            @endforeach
                         </div>
 
                         <nav class="pagination my-large">
