@@ -30,7 +30,7 @@
                                         />
                                         </td>
                                         <td>{{ $car->year }} - {{ $car->maker->name }} {{ $car->model->name }}</td>
-                                        <td>{{ $car->created_at }}</td>
+                                        <td>{{ $car->getCreateDate() }}</td>
                                         <td>{{ $car->published_at ? 'Yes' : 'No' }}</td>
                                         <td>
                                             <a
