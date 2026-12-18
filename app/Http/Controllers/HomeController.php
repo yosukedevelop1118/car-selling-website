@@ -16,7 +16,7 @@ class HomeController extends Controller
     public function index()
     {
         $cars = Car::where('published_at', '<', now())
-        ->orderBy('published_at', 'desc')
+        ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])        ->orderBy('published_at', 'desc')
         ->limit(30)
         ->get();
 
