@@ -10,7 +10,7 @@ class CarController extends Controller
 {
     public function index()
     {
-        $cars = User::find(1)
+        $cars = User::find(5)
         ->cars()
         ->orderBy('created_at', 'desc')
         ->get();
