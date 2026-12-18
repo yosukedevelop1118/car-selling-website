@@ -3,13 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Car;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class CarController extends Controller
 {
     public function index()
     {
-        return view('car.index');
+        $cars = User::find(1)
+        ->cars()
+        ->orderBy('created_at', 'desc')
+        ->get();
+
+        return view('car.index', ['cars' => $cars]);
     }
 
     public function create()
