@@ -6,7 +6,7 @@
                 <h2>My Favourite Cars</h2>
                 <div class="car-items-listing">
                     @foreach ($cars as $car)
-                        <x-car-item :$car />
+                        <x-car-item :$car :$isInWatchlist="true"/>
                     @endforeach
                 </div>
 

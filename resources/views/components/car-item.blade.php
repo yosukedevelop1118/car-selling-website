@@ -20,7 +20,7 @@
                   stroke="currentColor"
                   style="width: 16px"
                   @class([
-                    'hidden' => !$isInWatchlist
+                    'hidden' => $isInWatchlist
                   ])
                 >
                   <path stroke-linecap="round" stroke-linejoin="round"
@@ -34,7 +34,7 @@
                   stroke="currentColor"
                   style="width: 16px"
                   @class([
-                    'hidden' => $isInWatchlist
+                    'hidden' => !$isInWatchlist
                   ])
                 >
                     <path stroke-linecap="round" stroke-linejoin="round"
