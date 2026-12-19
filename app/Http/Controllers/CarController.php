@@ -10,11 +10,16 @@ class CarController extends Controller
 {
     public function index()
     {
-        $cars = User::find(5)
+        $cars = User::find(2)
         ->cars()
         ->with(['primaryImage', 'maker', 'model'])
         ->orderBy('created_at', 'desc')
-        ->get();
+        ->paginate(5)
+        // ->withPath('/user/cars')
+        // ->appends(['sort' => 'price'])
+        // ->withQueryString()
+        ->fragment('cars')
+        ;
 
         return view('car.index', ['cars' => $cars]);
     }
@@ -55,20 +60,9 @@ class CarController extends Controller
         ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
         ->orderBy('published_at', 'desc');
 
-        $query->leftJoin('cities', 'cities.id', '=', 'cars.city_id')
-            ->join('car_types', 'car_types.id', '=', 'cars.car_type_id')
-            ->where('cities.state_id', 1)
-            ->where('car_types.name', 'Sedan');
+        $cars = $query->paginate(15);
 
-        // $query->select('cars.*', 'cities.name as city_name');
-
-        $carCount = $query->count();
-
-        $cars = $query->limit(30)->get();
-
-        // dd($cars[0]);
-
-        return view('car.search', ['cars' => $cars, 'carCount' => $carCount]);
+        return view('car.search', ['cars' => $cars]);
     }
 
     public function watchlist()
@@ -76,7 +70,7 @@ class CarController extends Controller
         $cars = User::find(4)
            ->favouriteCars()
            ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
-           ->get();
+           ->paginate(15);
 
         return view('car.watchlist', ['cars' => $cars]);
     }
