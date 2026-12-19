@@ -55,7 +55,7 @@ class CarController extends Controller
         ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
         ->orderBy('published_at', 'desc');
 
-        $cars = $query->paginate(15);
+        $cars = $query->paginate(5);
 
         return view('car.search', ['cars' => $cars]);
     }
