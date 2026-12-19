@@ -14,7 +14,12 @@ class CarController extends Controller
         ->cars()
         ->with(['primaryImage', 'maker', 'model'])
         ->orderBy('created_at', 'desc')
-        ->paginate(15);
+        ->paginate(5)
+        // ->withPath('/user/cars')
+        // ->appends(['sort' => 'price'])
+        // ->withQueryString()
+        ->fragment('cars')
+        ;
 
         return view('car.index', ['cars' => $cars]);
     }
