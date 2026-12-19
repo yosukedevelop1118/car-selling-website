@@ -12,6 +12,7 @@ class CarController extends Controller
     {
         $cars = User::find(5)
         ->cars()
+        ->with(['primaryImage', 'maker', 'model'])
         ->orderBy('created_at', 'desc')
         ->get();
 
@@ -51,6 +52,7 @@ class CarController extends Controller
     public function search()
     {
         $query = Car::where('published_at', '<', now())
+        ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
         ->orderBy('published_at', 'desc');
 
         $carCount = $query->count();
@@ -62,7 +64,11 @@ class CarController extends Controller
 
     public function watchlist()
     {
-        $cars = User::find(4)->favouriteCars;
+        $cars = User::find(4)
+           ->favouriteCars()
+           ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
+           ->get();
+
         return view('car.watchlist', ['cars' => $cars]);
     }
 }
