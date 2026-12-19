@@ -14,7 +14,7 @@ class CarController extends Controller
         ->cars()
         ->with(['primaryImage', 'maker', 'model'])
         ->orderBy('created_at', 'desc')
-        ->get();
+        ->paginate(15);
 
         return view('car.index', ['cars' => $cars]);
     }
@@ -55,7 +55,7 @@ class CarController extends Controller
         ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
         ->orderBy('published_at', 'desc');
 
-        $cars = $query->paginate(5);
+        $cars = $query->paginate(15);
 
         return view('car.search', ['cars' => $cars]);
     }
