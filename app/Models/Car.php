@@ -3,7 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Model as CarModel;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -45,7 +46,7 @@ class Car extends Model
 
     public function model():BelongsTo
     {
-        return $this->belongsTo(Model::class);
+        return $this->belongsTo(CarModel::class);
     }
 
     public function owner():BelongsTo
@@ -85,5 +86,10 @@ class Car extends Model
     {
         return $this->belongsToMany(User::class, table:'favourite_cars')
         ->withTimestamps();
+    }
+
+    public function getCreateDate():string
+    {
+        return (new Carbon($this->created_at))->format('Y-m-d');
     }
 }
