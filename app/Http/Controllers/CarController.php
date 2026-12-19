@@ -55,20 +55,9 @@ class CarController extends Controller
         ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
         ->orderBy('published_at', 'desc');
 
-        $query->leftJoin('cities', 'cities.id', '=', 'cars.city_id')
-            ->join('car_types', 'car_types.id', '=', 'cars.car_type_id')
-            ->where('cities.state_id', 1)
-            ->where('car_types.name', 'Sedan');
+        $cars = $query->paginate(15);
 
-        // $query->select('cars.*', 'cities.name as city_name');
-
-        $carCount = $query->count();
-
-        $cars = $query->limit(30)->get();
-
-        // dd($cars[0]);
-
-        return view('car.search', ['cars' => $cars, 'carCount' => $carCount]);
+        return view('car.search', ['cars' => $cars]);
     }
 
     public function watchlist()

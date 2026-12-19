@@ -35,7 +35,7 @@
                 <div class="search-car-results-wrapper">
                     <div class="search-cars-sidebar">
                         <div class="card card-found-cars">
-                            <p class="m-0">Found <strong>{{ $carCount }}</strong> cars</p>
+                            <p class="m-0">Found <strong>{{ $cars->total() }}</strong> cars</p>
 
                             <button class="close-filters-button">
                                 <svg
@@ -168,7 +168,7 @@
                             <x-car-item :$car/>
                             @endforeach
                         </div>
-
+                        {{ $cars->links() }}
                         <nav class="pagination my-large">
                             <a href="#" class="pagination-item">
                                 <svg
