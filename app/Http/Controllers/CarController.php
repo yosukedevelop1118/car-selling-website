@@ -10,7 +10,7 @@ class CarController extends Controller
 {
     public function index()
     {
-        $cars = User::find(5)
+        $cars = User::find(2)
         ->cars()
         ->with(['primaryImage', 'maker', 'model'])
         ->orderBy('created_at', 'desc')
@@ -65,7 +65,7 @@ class CarController extends Controller
         $cars = User::find(4)
            ->favouriteCars()
            ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
-           ->get();
+           ->paginate(15);
 
         return view('car.watchlist', ['cars' => $cars]);
     }
