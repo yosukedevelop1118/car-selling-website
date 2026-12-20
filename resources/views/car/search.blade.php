@@ -64,32 +64,32 @@
                                     
                                     <div class="form-group">
                                         <label class="mb-medium">Maker</label>
-                                        <x-maker-select />
+                                        <x-maker-select :selected-value="request('maker_id')" />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Model</label>
-                                        <x-model-select />
+                                        <x-model-select :selected-value="request('model_id')" />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Type</label>
-                                        <x-car-type-select />
+                                        <x-car-type-select :selected-value="request('car_type_id')" />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Year</label>
                                         <div class="flex gap-1">
-                                            <input type="number" placeholder="Year From" name="year_from" />
-                                            <input type="number" placeholder="Year To" name="year_to" />
+                                            <input type="number" placeholder="Year From" name="year_from" value="{{ request('year_from') }}" />
+                                            <input type="number" placeholder="Year To" name="year_to" value="{{ request('year_to') }}" />
                                         </div>
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Price</label>
                                         <div class="flex gap-1">
-                                            <input type="number" placeholder="Price From" name="price_from" />
-                                            <input type="number" placeholder="Price To" name="price_to" />
+                                            <input type="number" placeholder="Price From" name="price_from" value="{{ request('price_from') }}" />
+                                            <input type="number" placeholder="Price To" name="price_to" value="{{ request('price_to') }}" />
                                         </div>
                                     </div>
 
@@ -98,35 +98,39 @@
                                         <div class="flex gap-1">
                                             <select name="mileage">
                                                 <option value="">Any Mileage</option>
-                                                {{-- @foreach ($mileages as $mileage)
-                                                    <option value="{{ $mileage }}">
+                                                @foreach ([10000, 20000, 30000, 40000, 50000, 60000, 70000, 80000, 90000, 100000, 150000, 200000, 250000, 300000] as $mileage)
+                                                    <option value="{{ $mileage }}" @selected((string) request('mileage') === (string) $mileage)>
                                                         {{ number_format($mileage) }} or less
                                                     </option>
-                                                @endforeach --}}
+                                                @endforeach
                                             </select>
                                         </div>
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">State</label>
-                                        <x-state-select />
+                                        <x-state-select :selected-value="request('state_id')" />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">City</label>
-                                        <x-city-select />
+                                        <x-city-select :selected-value="request('city_id')" />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Fuel Type</label>
-                                        <x-fuel-type-select />
+                                        <x-fuel-type-select :selected-value="request('fuel_type_id')" />
                                     </div>
                                 </div>
 
                                 <div class="flex">
-                                    <button type="button" class="btn btn-find-a-car-reset">
+                                    {{-- <button type="button" class="btn btn-find-a-car-reset">
                                         Reset
-                                    </button>
+                                    </button> --}}
+                                    <a href="{{ route('car.search') }}" class="btn btn-find-a-car-reset">
+                                        Reset
+                                    </a>
+
                                     <button class="btn btn-primary btn-find-a-car-submit">
                                         Search
                                     </button>
@@ -137,10 +141,10 @@
                     </div>
 
                     <div class="search-cars-results">
+                        @if ($cars->isEmpty())
+                            <p class="text-center">No cars found. Please try different search criteria.</p>
+                        @endif
                         <div class="car-items-listing">
-                            {{-- @for ($i = 0; $i < 15; $i++)
-                                <x-car-item />
-                            @endfor --}}
                             @foreach($cars as $car)
                             <x-car-item :$car/>
                             @endforeach

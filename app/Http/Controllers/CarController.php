@@ -69,7 +69,11 @@ public function search(Request $request)
         ->when($request->filled('year_to'), fn ($q) => $q->where('year', '<=', $request->integer('year_to')))
         ->when($request->filled('price_from'), fn ($q) => $q->where('price', '>=', $request->integer('price_from')))
         ->when($request->filled('price_to'), fn ($q) => $q->where('price', '<=', $request->integer('price_to')))
-        ->orderBy('published_at', 'desc');
+        ->when($request->filled('mileage'), fn ($q) => $q->where('mileage', '<=', $request->integer('mileage')))
+        ->when($request->input('sort') === 'price', fn ($q) => $q->orderBy('price', 'asc'))
+        ->when($request->input('sort') === '-price', fn ($q) => $q->orderBy('price', 'desc'))
+        ->when(! in_array($request->input('sort'), ['price', '-price'], true), fn ($q) => $q->orderBy('published_at', 'desc'))
+        ;
 
     $cars = $query->paginate(15)->withQueryString();
 
