@@ -30,10 +30,10 @@
               <input type="number" placeholder="Year To" name="year_to" />
             </div>
             <div>
-              <input type="number" placeholder="Price From" />
+              <input type="number" name="price_from" placeholder="Price From" />
             </div>
             <div>
-              <input type="number" placeholder="Price To" />
+              <input type="number" name="price_to" placeholder="Price To" />
             </div>
             <div>
               <x-fuel-type-select />

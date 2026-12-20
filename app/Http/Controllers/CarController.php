@@ -54,17 +54,27 @@ class CarController extends Controller
         //
     }
 
-    public function search()
-    {
-        $query = Car::select('cars.*')->where('published_at', '<', now())
+public function search(Request $request)
+{
+    $query = Car::select('cars.*')
+        ->where('published_at', '<', now())
         ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
+        ->when($request->filled('maker_id'), fn ($q) => $q->where('maker_id', $request->integer('maker_id')))
+        ->when($request->filled('model_id'), fn ($q) => $q->where('model_id', $request->integer('model_id')))
+        ->when($request->filled('car_type_id'), fn ($q) => $q->where('car_type_id', $request->integer('car_type_id')))
+        ->when($request->filled('fuel_type_id'), fn ($q) => $q->where('fuel_type_id', $request->integer('fuel_type_id')))
+        ->when($request->filled('city_id'), fn ($q) => $q->where('city_id', $request->integer('city_id')))
+        ->when($request->filled('state_id'), fn ($q) => $q->whereHas('city', fn ($cityQuery) => $cityQuery->where('state_id', $request->integer('state_id'))))
+        ->when($request->filled('year_from'), fn ($q) => $q->where('year', '>=', $request->integer('year_from')))
+        ->when($request->filled('year_to'), fn ($q) => $q->where('year', '<=', $request->integer('year_to')))
+        ->when($request->filled('price_from'), fn ($q) => $q->where('price', '>=', $request->integer('price_from')))
+        ->when($request->filled('price_to'), fn ($q) => $q->where('price', '<=', $request->integer('price_to')))
         ->orderBy('published_at', 'desc');
 
-        $cars = $query->paginate(15);
+    $cars = $query->paginate(15)->withQueryString();
 
-        return view('car.search', ['cars' => $cars]);
-    }
-
+    return view('car.search', ['cars' => $cars]);
+}
     public function watchlist()
     {
         $cars = User::find(4)
