@@ -9,14 +9,10 @@
         >
           <div class="find-a-car-inputs">
             <div>
-              <select id="makerSelect" name="maker_id">
-                <option value="">Maker</option>
-              </select>
+            <x-maker-select />
             </div>
             <div>
-              <select id="modelSelect" name="model_id">
-                <option value="" style="display: block">Model</option>
-              </select>
+            <x-model-select />
             </div>
             <div>
               <select id="stateSelect" name="state_id">

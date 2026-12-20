@@ -61,21 +61,15 @@
                                 class="find-a-car-form card flex p-medium"
                             >
                                 <div class="find-a-car-inputs">
+                                    
                                     <div class="form-group">
                                         <label class="mb-medium">Maker</label>
-                                        <select id="makerSelect" name="maker_id">
-                                            <option value="">Maker</option>
-                                            {{-- @foreach ($makers as $value => $label)
-                                                <option value="{{ $value }}">{{ $label }}</option>
-                                            @endforeach --}}
-                                        </select>
+                                        <x-maker-select />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Model</label>
-                                        <select id="modelSelect" name="model_id">
-                                            <option value="" style="display: block">Model</option>
-                                        </select>
+                                        <x-model-select />
                                     </div>
 
                                     <div class="form-group">
