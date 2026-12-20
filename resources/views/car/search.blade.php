@@ -114,19 +114,12 @@
 
                                     <div class="form-group">
                                         <label class="mb-medium">State</label>
-                                        <select id="stateSelect" name="state_id">
-                                            <option value="">State/Region</option>
-                                            {{-- @foreach ($states as $value => $label)
-                                                <option value="{{ $value }}">{{ $label }}</option>
-                                            @endforeach --}}
-                                        </select>
+                                        <x-state-select />
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">City</label>
-                                        <select id="citySelect" name="city_id">
-                                            <option value="" style="display: block">City</option>
-                                        </select>
+                                        <x-city-select />
                                     </div>
 
                                     <div class="form-group">
