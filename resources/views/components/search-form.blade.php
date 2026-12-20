@@ -21,9 +21,7 @@
               <x-city-select />
             </div>
             <div>
-              <select name="car_type_id">
-                <option value="">Type</option>
-              </select>
+              <x-car-type-select />
             </div>
             <div>
               <input type="number" placeholder="Year From" name="year_from" />
@@ -38,13 +36,7 @@
               <input type="number" placeholder="Price To" />
             </div>
             <div>
-              <select>
-                <option value="">Fuel Type</option>
-                <option value="2">Diesel</option>
-                <option value="3">Electric</option>
-                <option value="1">Gasoline</option>
-                <option value="4">Hybrid</option>
-              </select>
+              <x-fuel-type-select />
             </div>
           </div>
           <div>

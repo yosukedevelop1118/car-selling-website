@@ -74,12 +74,7 @@
 
                                     <div class="form-group">
                                         <label class="mb-medium">Type</label>
-                                        <select name="car_type_id">
-                                            <option value="">Type</option>
-                                            {{-- @foreach ($carTypes as $value => $label)
-                                                <option value="{{ $value }}">{{ $label }}</option>
-                                            @endforeach --}}
-                                        </select>
+                                        <x-car-type-select />
                                     </div>
 
                                     <div class="form-group">
@@ -124,12 +119,7 @@
 
                                     <div class="form-group">
                                         <label class="mb-medium">Fuel Type</label>
-                                        <select name="fuel_type_id">
-                                            <option value="">Fuel Type</option>
-                                            {{-- @foreach ($fuelTypes as $value => $label)
-                                                <option value="{{ $value }}">{{ $label }}</option>
-                                            @endforeach --}}
-                                        </select>
+                                        <x-fuel-type-select />
                                     </div>
                                 </div>
 
