@@ -26,12 +26,31 @@ class CarController extends Controller
 
     public function create()
     {
-        return view('car.create');
-    }
+        $features = [
+            'abs' => 'ABS',
+            'air_conditioning' => 'Air Conditioning',
+            'power_windows' => 'Power Windows',
+            'power_door_locks' => 'Power Door Locks',
+            'cruise_control' => 'Cruise Control',
+            'bluetooth_connectivity' => 'Bluetooth Connectivity',
+            'remote_start' => 'Remote Start',
+            'gps_navigation' => 'GPS Navigation',
+            'heated_seats' => 'Heated Seats',
+            'climate_control' => 'Climate Control',
+            'rear_parking_sensors' => 'Rear Parking Sensors',
+            'leather_seats' => 'Leather Seats',
+        ];
 
-    public function store()
+        [$featuresLeft, $featuresRight] = array_chunk($features, 6, true);
+
+        return view('car.create', [
+            'featuresLeft' => $featuresLeft,
+            'featuresRight' => $featuresRight,
+        ]);
+    }
+    public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
 
     public function show(Car $car)
