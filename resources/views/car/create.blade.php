@@ -1,14 +1,5 @@
 <x-app-layout>
 
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
 
     <main>
         <div class="container-small">
@@ -28,7 +19,10 @@
                                 <div class="form-group">
                                     <label>Maker</label>
                                         <x-maker-select :selected-value="old('maker_id')" />
-                                    <p class="error-message">This field is required</p>
+                                    @error('maker_id')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
+                                    {{-- <p class="error-message">This field is required</p> --}}
                                 </div>
                             </div>
 
@@ -36,6 +30,9 @@
                                 <div class="form-group">
                                     <label>Model</label>
                                         <x-model-select :selected-value="old('model_id')" />
+                                    @error('model_id')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
 
@@ -48,6 +45,9 @@
                                             <option value="{{ $year }}"  @selected(old('year') == $year)>{{ $year }}</option>
                                         @endfor
                                     </select>
+                                    @error('year')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
@@ -57,6 +57,9 @@
                             <div class="row">
                                 <x-car-type-select :selected-value="old('car_type_id')" />
                             </div>
+                                    @error('car_type_id')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                         </div>
 
                         <div class="row">
@@ -64,6 +67,9 @@
                                 <div class="form-group">
                                     <label>Price</label>
                                     <input type="number" placeholder="Price" name="price" value="{{ old('price') }}"/>
+                                    @error('price')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
 
@@ -71,13 +77,19 @@
                                 <div class="form-group">
                                     <label>Vin Code</label>
                                     <input placeholder="Vin Code" name="vin" value="{{ old('vin') }}"/>
+                                    @error('vin')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
 
                             <div class="col">
                                 <div class="form-group">
                                     <label>Mileage (ml)</label>
-                                    <input placeholder="Mileage" name="mileage" value="{{ old('vin') }}"/>
+                                    <input placeholder="Mileage" name="mileage" value="{{ old('mileage') }}"/>
+                                    @error('mileage')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
@@ -87,6 +99,9 @@
                             <div class="row">
                                 <x-fuel-type-select :selected-value="old('fuel_type_id')" />
                             </div>
+                                    @error('fuel_type_id')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                         </div>
 
                         <div class="row">
@@ -94,6 +109,9 @@
                                 <div class="form-group">
                                     <label>State/Region</label>
                                         <x-state-select :selected-value="old('state_id')" />
+                                    @error('state_id')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
 
@@ -101,6 +119,9 @@
                                 <div class="form-group">
                                     <label>City</label>
                                         <x-city-select :selected-value="old('city_id')" />
+                                    @error('city_id')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
@@ -110,6 +131,9 @@
                                 <div class="form-group">
                                     <label>Address</label>
                                     <input placeholder="Address" name="address" value="{{ old('address') }}"/>
+                                    @error('address')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
 
@@ -117,6 +141,9 @@
                                 <div class="form-group">
                                     <label>Phone</label>
                                     <input placeholder="Phone" name="phone" value="{{ old('phone') }}"/>
+                                    @error('address')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                                 </div>
                             </div>
                         </div>
@@ -146,6 +173,9 @@
                         <div class="form-group">
                             <label>Detailed Description</label>
                             <textarea rows="10" name="description">{{ old('description') }}</textarea>
+                                    @error('description')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                         </div>
 
                         <div class="form-group">
@@ -178,6 +208,9 @@
                         </div>
 
                         <div id="imagePreviews" class="car-form-images"></div>
+                                    @error('images.*')
+                                        <div class="text-error">{{ $message }}</div>
+                                    @enderror
                     </div>
                 </div>
 

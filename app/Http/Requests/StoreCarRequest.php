@@ -47,11 +47,17 @@ class StoreCarRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required' => 'タイトルは必須です',
-            'title.string' => 'タイトルは文字列で入力してください',
-            'title.max' => 'タイトルは255文字以内で入力してください',
-            'body.required' => '内容は必須です',
-            'body.string' => '内容は文字列で入力してください',
+            'required' => '必須の項目です',
+            'string' => '文字列で入力してください',
+            'max' => ':max文字以内で入力してください',
+            'integer' => '整数で入力してください',
+            'year.min' => ':min年以降で入力してください',
+            'year.max' => ':max年以前で入力してください',
+            'price.min' => '0以上の数で入力してください',
+            'mileage.min' => '0以上の数で入力してください',
+            'images.*.image' => '画像ファイルを選んでください',
+            'images.*.mimes' => ':values形式の画像を選んでください',
+            'images.*.max' => '画像は:maxキロバイト以内にしてください',
         ];
     }
 }
