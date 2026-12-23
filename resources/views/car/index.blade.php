@@ -24,7 +24,8 @@
                                 <tr>
                                     <td>
                                         <img
-                                        src="{{ $car->primaryImage->image_path }}"
+                                        {{-- src="{{ $car->primaryImage->image_path }}" --}}
+                                        src="{{ $car->primaryImage?->image_path ?? '/img/car-png-39071.png' }}"
                                         {{-- src="/img/cars/Lexus-RX200t-2016/1.jpeg" --}}
                                         alt=""
                                         class="my-cars-img-thumbnail"

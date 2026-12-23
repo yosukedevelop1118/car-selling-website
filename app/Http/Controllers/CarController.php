@@ -31,7 +31,7 @@ class CarController extends Controller
             'air_conditioning' => 'Air Conditioning',
             'power_windows' => 'Power Windows',
             'power_door_locks' => 'Power Door Locks',
-            'cruise_control' => 'Cruise Control',
+            // 'cruise_control' => 'Cruise Control',
             'bluetooth_connectivity' => 'Bluetooth Connectivity',
             'remote_start' => 'Remote Start',
             'gps_navigation' => 'GPS Navigation',
@@ -48,13 +48,63 @@ class CarController extends Controller
             'featuresRight' => $featuresRight,
         ]);
     }
+
     public function store(Request $request)
     {
-        dd($request->all());
+        $car = Car::create([
+            'maker_id' => $request->integer('maker_id'),
+            'model_id' => $request->integer('model_id'),
+            'year' => $request->integer('year'),
+            'price' => $request->integer('price'),
+            'vin' => $request->input('vin'),
+            'mileage' => $request->integer('mileage'),
+            'car_type_id' => $request->integer('car_type_id'),
+            'fuel_type_id' => $request->integer('fuel_type_id'),
+            'user_id' => 2,
+            'city_id' => $request->integer('city_id'),
+            'address' => $request->input('address'),
+            'phone' => $request->input('phone'),
+            'description' => $request->input('description'),
+            'published_at' => $request->boolean('published') ? now() : null,
+        ]);
+
+        $featureKeys = [
+            'abs', 'air_conditioning', 'power_windows', 'power_door_locks',
+            // 'cruise_control', 
+            'bluetooth_connectivity', 'remote_start',
+            'gps_navigation', 'heated_seats', 'climate_control',
+            'rear_parking_sensors', 'leather_seats',
+        ];
+
+        $features = [];
+        foreach ($featureKeys as $key) {
+            $features[$key] = $request->boolean("features.$key");
+        }
+
+        $car->features()->create($features);
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $index => $image) {
+                $path = $image->store("cars/{$car->id}", 'public');
+
+                $car->images()->create([
+                    'image_path' => '/storage/' . $path,
+                    'position' => $index + 1,
+                ]);
+            }
+        }
+
+        return redirect()->route('car.index')
+            ->with('success', 'Car was created successfully');
     }
+
 
     public function show(Car $car)
     {
+        if (! $car->published_at || $car->published_at->isFuture()) {
+            abort(404);
+        }
+
         return view('car.show', ['car' => $car]);
     }
 
