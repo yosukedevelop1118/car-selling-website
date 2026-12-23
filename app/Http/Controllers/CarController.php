@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Car;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreCarRequest;
 
 class CarController extends Controller
 {
@@ -49,7 +50,7 @@ class CarController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreCarRequest $request)
     {
         $car = Car::create([
             'maker_id' => $request->integer('maker_id'),
