@@ -3,8 +3,7 @@
     <a href="{{ route('car.show', $car) }}">
         <img
         {{-- src="/img/cars/Lexus-RX200t-2016/1.jpeg" --}}
-        src="{{ $car->primaryImage->image_path }}"
-        alt=""
+        src="{{ $car->primaryImage?->image_path ?? '/img/car-png-39071.png' }}"        alt=""
         class="car-item-img rounded-t"
         />
     </a>

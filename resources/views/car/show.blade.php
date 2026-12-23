@@ -10,8 +10,8 @@
                         <div class="car-image-wrapper">
                             <img
                                 {{-- src="/img/cars/Lexus-RX200t-2016/1.jpeg" --}}
-                                src="{{ $car->primaryImage->image_path }}"
-                                alt=""
+                                {{-- src="{{ $car->primaryImage->image_path }}" --}}
+                                src="{{ $car->primaryImage?->image_path ?? '/img/car-png-39071.png' }}"                                alt=""
                                 class="car-active-image"
                                 id="activeImage"
                             />
