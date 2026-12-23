@@ -43,4 +43,15 @@ class StoreCarRequest extends FormRequest
             'images.*' => ['image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'title.required' => 'タイトルは必須です',
+            'title.string' => 'タイトルは文字列で入力してください',
+            'title.max' => 'タイトルは255文字以内で入力してください',
+            'body.required' => '内容は必須です',
+            'body.string' => '内容は文字列で入力してください',
+        ];
+    }
 }

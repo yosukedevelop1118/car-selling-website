@@ -1,4 +1,15 @@
 <x-app-layout>
+
+    @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <main>
         <div class="container-small">
             <h1 class="car-details-page-title">Add new car</h1>
@@ -16,7 +27,7 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label>Maker</label>
-                                        <x-maker-select :selected-value="request('maker_id')" />
+                                        <x-maker-select :selected-value="old('maker_id')" />
                                     <p class="error-message">This field is required</p>
                                 </div>
                             </div>
@@ -24,7 +35,7 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label>Model</label>
-                                        <x-model-select :selected-value="request('model_id')" />
+                                        <x-model-select :selected-value="old('model_id')" />
                                 </div>
                             </div>
 
@@ -34,7 +45,7 @@
                                     <select  name="year">
                                         <option value="">Year</option>
                                         @for ($year = 2026; $year >= 1990; $year--)
-                                            <option value="{{ $year }}">{{ $year }}</option>
+                                            <option value="{{ $year }}"  @selected(old('year') == $year)>{{ $year }}</option>
                                         @endfor
                                     </select>
                                 </div>
@@ -44,7 +55,7 @@
                         <div class="form-group">
                             <label>Car Type</label>
                             <div class="row">
-                                <x-car-type-select :selected-value="request('car_type_id')" />
+                                <x-car-type-select :selected-value="old('car_type_id')" />
                             </div>
                         </div>
 
@@ -52,21 +63,21 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label>Price</label>
-                                    <input type="number" placeholder="Price" name="price"/>
+                                    <input type="number" placeholder="Price" name="price" value="{{ old('price') }}"/>
                                 </div>
                             </div>
 
                             <div class="col">
                                 <div class="form-group">
                                     <label>Vin Code</label>
-                                    <input placeholder="Vin Code" name="vin"/>
+                                    <input placeholder="Vin Code" name="vin" value="{{ old('vin') }}"/>
                                 </div>
                             </div>
 
                             <div class="col">
                                 <div class="form-group">
                                     <label>Mileage (ml)</label>
-                                    <input placeholder="Mileage" name="mileage"/>
+                                    <input placeholder="Mileage" name="mileage" value="{{ old('vin') }}"/>
                                 </div>
                             </div>
                         </div>
@@ -74,7 +85,7 @@
                         <div class="form-group">
                             <label>Fuel Type</label>
                             <div class="row">
-                                <x-fuel-type-select :selected-value="request('fuel_type_id')" />
+                                <x-fuel-type-select :selected-value="old('fuel_type_id')" />
                             </div>
                         </div>
 
@@ -82,14 +93,14 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label>State/Region</label>
-                                        <x-state-select :selected-value="request('state_id')" />
+                                        <x-state-select :selected-value="old('state_id')" />
                                 </div>
                             </div>
 
                             <div class="col">
                                 <div class="form-group">
                                     <label>City</label>
-                                        <x-city-select :selected-value="request('city_id')" />
+                                        <x-city-select :selected-value="old('city_id')" />
                                 </div>
                             </div>
                         </div>
@@ -98,14 +109,14 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label>Address</label>
-                                    <input placeholder="Address" name="address"/>
+                                    <input placeholder="Address" name="address" value="{{ old('address') }}"/>
                                 </div>
                             </div>
 
                             <div class="col">
                                 <div class="form-group">
                                     <label>Phone</label>
-                                    <input placeholder="Phone" name="phone"/>
+                                    <input placeholder="Phone" name="phone" value="{{ old('phone') }}"/>
                                 </div>
                             </div>
                         </div>
@@ -115,7 +126,7 @@
                                 <div class="col">
                                     @foreach ($featuresLeft as $name => $label)
                                         <label class="checkbox">
-                                            <input type="checkbox" name="features[{{ $name }}]" value="1" />
+                                            <input type="checkbox" name="features[{{ $name }}]" value="1" @checked(old("features.$name")) />
                                             {{ $label }}
                                         </label>
                                     @endforeach
@@ -124,7 +135,7 @@
                                 <div class="col">
                                     @foreach ($featuresRight as $name => $label)
                                         <label class="checkbox">
-                                            <input type="checkbox" name="features[{{ $name }}]" value="1" />
+                                            <input type="checkbox" name="features[{{ $name }}]" value="1" @checked(old("features.$name")) />
                                             {{ $label }}
                                         </label>
                                     @endforeach
@@ -134,12 +145,12 @@
 
                         <div class="form-group">
                             <label>Detailed Description</label>
-                            <textarea rows="10" name="description"></textarea>
+                            <textarea rows="10" name="description">{{ old('description') }}</textarea>
                         </div>
 
                         <div class="form-group">
                             <label class="checkbox">
-                                <input type="checkbox" name="published" />
+                                <input type="checkbox" name="published"  value="1"  @checked(old('published')) />
                                 Published
                             </label>
                         </div>
