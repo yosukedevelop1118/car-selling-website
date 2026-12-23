@@ -20,7 +20,7 @@ class CarFeatures extends Model
         'air_conditioning',
         'power_windows',
         'power_door_locks',
-        // 'cruise_control',
+        'cruise_control',
         'bluetooth_connectivity',
         'remote_start',
         'gps_navigation',

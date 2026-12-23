@@ -33,6 +33,12 @@ class Car extends Model
     ];
 
     // protected $guarded = ['user_id'];
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'datetime',
+        ];
+    }
 
     public function fuelType():BelongsTo
     {
