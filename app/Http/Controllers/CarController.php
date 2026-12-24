@@ -6,6 +6,7 @@ use App\Models\Car;
 use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreCarRequest;
+use App\Http\Requests\UpdateCarRequest;
 
 class CarController extends Controller
 {
@@ -111,44 +112,90 @@ class CarController extends Controller
 
     public function edit(Car $car)
     {
-        return view('car.edit');
+        $car->load(['features', 'city']);
+
+        $features = [
+            'abs' => 'ABS',
+            'air_conditioning' => 'Air Conditioning',
+            'power_windows' => 'Power Windows',
+            'power_door_locks' => 'Power Door Locks',
+            // 'cruise_control' => 'Cruise Control',
+            'bluetooth_connectivity' => 'Bluetooth Connectivity',
+            'remote_start' => 'Remote Start',
+            'gps_navigation' => 'GPS Navigation',
+            'heated_seats' => 'Heated Seats',
+            'climate_control' => 'Climate Control',
+            'rear_parking_sensors' => 'Rear Parking Sensors',
+            'leather_seats' => 'Leather Seats',
+        ];
+
+        [$featuresLeft, $featuresRight] = array_chunk($features, 6, true);
+
+        return view('car.edit', compact('car', 'featuresLeft', 'featuresRight'));
     }
 
-    public function update(Request $request, Car $car)
+    public function update(UpdateCarRequest $request, Car $car)
     {
-        //
+        $data = $request->validated();
+
+        $features = [];
+        foreach ([
+            'abs', 'air_conditioning', 'power_windows', 'power_door_locks',
+            // 'cruise_control', 
+            'bluetooth_connectivity', 'remote_start',
+            'gps_navigation', 'heated_seats', 'climate_control',
+            'rear_parking_sensors', 'leather_seats',
+        ] as $key) {
+            $features[$key] = $request->boolean("features.$key");
+        }
+
+        unset($data['state_id'], $data['features'], $data['images'], $data['published']);
+
+        $data['published_at'] = $request->boolean('published')
+            ? ($car->published_at ?? now())
+            : null;
+
+        $car->update($data);
+        $car->features()->updateOrCreate([], $features);
+
+        return redirect()->route('car.index')
+            ->with('success', 'Car updated successfully');
     }
 
     public function destroy(Car $car)
     {
-        //
+        $car->delete();
+
+        return redirect()->route('car.index')
+            ->with('success', 'Car deleted successfully');
     }
 
-public function search(Request $request)
-{
-    $query = Car::select('cars.*')
-        ->where('published_at', '<', now())
-        ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
-        ->when($request->filled('maker_id'), fn ($q) => $q->where('maker_id', $request->integer('maker_id')))
-        ->when($request->filled('model_id'), fn ($q) => $q->where('model_id', $request->integer('model_id')))
-        ->when($request->filled('car_type_id'), fn ($q) => $q->where('car_type_id', $request->integer('car_type_id')))
-        ->when($request->filled('fuel_type_id'), fn ($q) => $q->where('fuel_type_id', $request->integer('fuel_type_id')))
-        ->when($request->filled('city_id'), fn ($q) => $q->where('city_id', $request->integer('city_id')))
-        ->when($request->filled('state_id'), fn ($q) => $q->whereHas('city', fn ($cityQuery) => $cityQuery->where('state_id', $request->integer('state_id'))))
-        ->when($request->filled('year_from'), fn ($q) => $q->where('year', '>=', $request->integer('year_from')))
-        ->when($request->filled('year_to'), fn ($q) => $q->where('year', '<=', $request->integer('year_to')))
-        ->when($request->filled('price_from'), fn ($q) => $q->where('price', '>=', $request->integer('price_from')))
-        ->when($request->filled('price_to'), fn ($q) => $q->where('price', '<=', $request->integer('price_to')))
-        ->when($request->filled('mileage'), fn ($q) => $q->where('mileage', '<=', $request->integer('mileage')))
-        ->when($request->input('sort') === 'price', fn ($q) => $q->orderBy('price', 'asc'))
-        ->when($request->input('sort') === '-price', fn ($q) => $q->orderBy('price', 'desc'))
-        ->when(! in_array($request->input('sort'), ['price', '-price'], true), fn ($q) => $q->orderBy('published_at', 'desc'))
-        ;
+    public function search(Request $request)
+    {
+        $query = Car::select('cars.*')
+            ->where('published_at', '<', now())
+            ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
+            ->when($request->filled('maker_id'), fn ($q) => $q->where('maker_id', $request->integer('maker_id')))
+            ->when($request->filled('model_id'), fn ($q) => $q->where('model_id', $request->integer('model_id')))
+            ->when($request->filled('car_type_id'), fn ($q) => $q->where('car_type_id', $request->integer('car_type_id')))
+            ->when($request->filled('fuel_type_id'), fn ($q) => $q->where('fuel_type_id', $request->integer('fuel_type_id')))
+            ->when($request->filled('city_id'), fn ($q) => $q->where('city_id', $request->integer('city_id')))
+            ->when($request->filled('state_id'), fn ($q) => $q->whereHas('city', fn ($cityQuery) => $cityQuery->where('state_id', $request->integer('state_id'))))
+            ->when($request->filled('year_from'), fn ($q) => $q->where('year', '>=', $request->integer('year_from')))
+            ->when($request->filled('year_to'), fn ($q) => $q->where('year', '<=', $request->integer('year_to')))
+            ->when($request->filled('price_from'), fn ($q) => $q->where('price', '>=', $request->integer('price_from')))
+            ->when($request->filled('price_to'), fn ($q) => $q->where('price', '<=', $request->integer('price_to')))
+            ->when($request->filled('mileage'), fn ($q) => $q->where('mileage', '<=', $request->integer('mileage')))
+            ->when($request->input('sort') === 'price', fn ($q) => $q->orderBy('price', 'asc'))
+            ->when($request->input('sort') === '-price', fn ($q) => $q->orderBy('price', 'desc'))
+            ->when(! in_array($request->input('sort'), ['price', '-price'], true), fn ($q) => $q->orderBy('published_at', 'desc'))
+            ;
 
-    $cars = $query->paginate(15)->withQueryString();
+        $cars = $query->paginate(15)->withQueryString();
 
-    return view('car.search', ['cars' => $cars]);
-}
+        return view('car.search', ['cars' => $cars]);
+    }
+
     public function watchlist()
     {
         $cars = User::find(4)
