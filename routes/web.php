@@ -20,3 +20,11 @@ Route::get('/signup', [SignupController::class, 'create'] )->name('signup');
 
 Route::get('/login', [LoginController::class, 'create'] )->name('login');
 
+Route::get('/car/{car}/images', [CarController::class, 'images'])
+    ->name('car.images');
+Route::post('/car/{car}/images', [CarController::class, 'storeImages'])
+    ->name('car.images.store');
+Route::put('/car/{car}/images/positions', [CarController::class, 'updateImagePositions'])
+    ->name('car.images.positions');
+Route::delete('/car/{car}/images/{image}', [CarController::class, 'destroyImage'])
+    ->name('car.images.destroy');

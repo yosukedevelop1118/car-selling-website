@@ -141,7 +141,7 @@
                                 <div class="form-group">
                                     <label>Phone</label>
                                     <input placeholder="Phone" name="phone" value="{{ old('phone') }}"/>
-                                    @error('address')
+                                    @error('phone')
                                         <div class="text-error">{{ $message }}</div>
                                     @enderror
                                 </div>
