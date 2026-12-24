@@ -3,9 +3,6 @@
         <div class="container-small">
             <h1 class="car-details-page-title">Car images</h1>
 
-            @if (session('success'))
-                <div class="alert alert-success">{{ session('success') }}</div>
-            @endif
 
             <form action="{{ route('car.images.positions', $car) }}" method="POST" class="card">
                 @csrf
