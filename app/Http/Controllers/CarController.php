@@ -7,7 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Requests\StoreCarRequest;
 use App\Http\Requests\UpdateCarRequest;
-
+use Illuminate\Support\Facades\Storage;
 class CarController extends Controller
 {
     public function index()
@@ -204,5 +204,74 @@ class CarController extends Controller
            ->paginate(15);
 
         return view('car.watchlist', ['cars' => $cars]);
+    }
+
+
+    public function images(Car $car)
+    {
+        $car->load(['images' => fn ($query) => $query->orderBy('position')]);
+
+        return view('car.images', compact('car'));
+    }
+
+    public function storeImages(Request $request, Car $car)
+    {
+        $request->validate([
+            'images' => ['required', 'array'],
+            'images.*' => ['image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
+        ], [
+            'images.required' => '画像を選んでください',
+            'images.*.image' => '画像ファイルを選んでください',
+            'images.*.mimes' => ':values形式の画像を選んでください',
+            'images.*.max' => '画像は:maxキロバイト以内にしてください',
+        ]);
+
+        $position = (int) $car->images()->max('position');
+
+        foreach ($request->file('images') as $image) {
+            $path = $image->store("cars/{$car->id}", 'public');
+
+            $car->images()->create([
+                'image_path' => '/storage/' . $path,
+                'position' => ++$position,
+            ]);
+        }
+
+        return redirect()->route('car.images', $car)
+            ->with('success', 'Images added successfully');
+    }
+
+    public function updateImagePositions(Request $request, Car $car)
+    {
+        $data = $request->validate([
+            'positions' => ['required', 'array'],
+            'positions.*' => ['required', 'integer', 'min:1'],
+        ]);
+
+        foreach ($data['positions'] as $imageId => $position) {
+            $car->images()->whereKey($imageId)->update(['position' => $position]);
+        }
+
+        return redirect()->route('car.images', $car)
+            ->with('success', 'Image positions updated successfully');
+    }
+
+    public function destroyImage(Car $car, int $image)
+    {
+        $carImage = $car->images()->findOrFail($image);
+
+        if (str_starts_with($carImage->image_path, '/storage/')) {
+            Storage::disk('public')->delete(
+                str_replace('/storage/', '', $carImage->image_path)
+            );
+        }
+
+        $carImage->delete();
+
+        $car->images()->orderBy('position')->get()
+            ->each(fn ($item, $index) => $item->update(['position' => $index + 1]));
+
+        return redirect()->route('car.images', $car)
+            ->with('success', 'Image deleted successfully');
     }
 }
