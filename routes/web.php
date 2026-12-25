@@ -20,6 +20,24 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('car', CarController::class)->except(['show']);
 
+    Route::middleware('auth')->group(function () {
+        Route::get('/car/watchlist', [CarController::class, 'watchlist'])
+            ->name('car.watchlist');
+
+        Route::middleware('phone.required')->group(function () {
+            Route::get('/car/create', [CarController::class, 'create'])
+                ->name('car.create');
+            Route::post('/car', [CarController::class, 'store'])
+                ->name('car.store');
+        });
+
+    Route::resource('car', CarController::class)
+        ->except(['show', 'create', 'store']);
+
+    // 画像管理とログアウトはそのまま
+    });
+
+
     Route::get('/car/{car}/images', [CarController::class, 'images'])
         ->name('car.images');
     Route::post('/car/{car}/images', [CarController::class, 'storeImages'])
