@@ -10,9 +10,9 @@ use App\Http\Requests\UpdateCarRequest;
 use Illuminate\Support\Facades\Storage;
 class CarController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $cars = User::find(2)
+        $cars = $request->user()
         ->cars()
         ->with(['primaryImage', 'maker', 'model'])
         ->orderBy('created_at', 'desc')
@@ -62,7 +62,7 @@ class CarController extends Controller
             'mileage' => $request->integer('mileage'),
             'car_type_id' => $request->integer('car_type_id'),
             'fuel_type_id' => $request->integer('fuel_type_id'),
-            'user_id' => 2,
+            'user_id' => $request->user()->id,
             'city_id' => $request->integer('city_id'),
             'address' => $request->input('address'),
             'phone' => $request->input('phone'),
@@ -196,9 +196,9 @@ class CarController extends Controller
         return view('car.search', ['cars' => $cars]);
     }
 
-    public function watchlist()
+    public function watchlist(Request $request)
     {
-        $cars = User::find(4)
+        $cars = $request->user()
            ->favouriteCars()
            ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
            ->paginate(15);
