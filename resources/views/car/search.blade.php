@@ -106,8 +106,24 @@
                                     <div class="form-group">
                                         <label class="mb-medium">Price</label>
                                         <div class="flex gap-1">
-                                            <input type="number" placeholder="Price From" name="price_from" value="{{ request('price_from') }}" />
-                                            <input type="number" placeholder="Price To" name="price_to" value="{{ request('price_to') }}" />
+                                            <input
+                                                type="number"
+                                                placeholder="Price From"
+                                                name="price_from"
+                                                value="{{ request('price_from') }}"
+                                                min="0"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
+                                            <input
+                                                type="number"
+                                                placeholder="Price To"
+                                                name="price_to"
+                                                value="{{ request('price_to') }}"
+                                                min="0"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
                                         </div>
                                     </div>
 

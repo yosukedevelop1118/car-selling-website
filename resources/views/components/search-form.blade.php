@@ -46,10 +46,24 @@
                 />
             </div>
             <div>
-              <input type="number" name="price_from" placeholder="Price From" />
+              <input
+                  type="number"
+                  name="price_from"
+                  placeholder="Price From"
+                  min="0"
+                  step="1"
+                  inputmode="numeric"
+                />
             </div>
             <div>
-              <input type="number" name="price_to" placeholder="Price To" />
+              <input
+                  type="number"
+                  name="price_to"
+                  placeholder="Price To"
+                  min="0"
+                  step="1"
+                  inputmode="numeric"
+                />
             </div>
             <div>
               <x-fuel-type-select />
