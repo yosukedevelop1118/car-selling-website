@@ -192,7 +192,7 @@ class CarController extends Controller
             ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
             ->withExists([
                 'favouredUsers as is_in_watchlist' => fn ($query) =>
-                    $query->where('users.id', auth()->id),
+                    $query->where('users.id', auth()->id()),
             ])
             ->when($request->filled('maker_id'), fn ($q) => $q->where('maker_id', $request->integer('maker_id')))
             ->when($request->filled('model_id'), fn ($q) => $q->where('model_id', $request->integer('model_id')))
