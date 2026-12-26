@@ -8,10 +8,13 @@ use Illuminate\Http\Request;
 use App\Http\Requests\StoreCarRequest;
 use App\Http\Requests\UpdateCarRequest;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Gate;
 class CarController extends Controller
 {
     public function index(Request $request)
     {
+        $this->authorize('viewAny', Car::class);
+
         $cars = $request->user()
         ->cars()
         ->with(['primaryImage', 'maker', 'model'])
@@ -28,6 +31,8 @@ class CarController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Car::class);
+
         $features = [
             'abs' => 'ABS',
             'air_conditioning' => 'Air Conditioning',
@@ -103,7 +108,10 @@ class CarController extends Controller
 
     public function show(Car $car)
     {
-        if (! $car->published_at || $car->published_at->isFuture()) {
+        // if (! $car->published_at || $car->published_at->isFuture()) {
+        //     abort(404);
+        // }
+        if (Gate::denies('view', $car)) {
             abort(404);
         }
 
@@ -112,6 +120,8 @@ class CarController extends Controller
 
     public function edit(Car $car)
     {
+        $this->authorize('update', $car);
+
         $car->load(['features', 'city']);
 
         $features = [
@@ -136,6 +146,8 @@ class CarController extends Controller
 
     public function update(UpdateCarRequest $request, Car $car)
     {
+        $this->authorize('update', $car);
+
         $data = $request->validated();
 
         $features = [];
@@ -164,6 +176,8 @@ class CarController extends Controller
 
     public function destroy(Car $car)
     {
+        $this->authorize('delete', $car);
+
         $car->delete();
 
         return redirect()->route('car.index')
@@ -209,6 +223,8 @@ class CarController extends Controller
 
     public function images(Car $car)
     {
+        $this->authorize('update', $car);
+
         $car->load(['images' => fn ($query) => $query->orderBy('position')]);
 
         return view('car.images', compact('car'));
@@ -216,6 +232,8 @@ class CarController extends Controller
 
     public function storeImages(Request $request, Car $car)
     {
+        $this->authorize('update', $car);
+
         $request->validate([
             'images' => ['required', 'array'],
             'images.*' => ['image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
@@ -243,6 +261,8 @@ class CarController extends Controller
 
     public function updateImagePositions(Request $request, Car $car)
     {
+        $this->authorize('update', $car);
+
         $data = $request->validate([
             'positions' => ['required', 'array'],
             'positions.*' => ['required', 'integer', 'min:1'],
@@ -258,6 +278,8 @@ class CarController extends Controller
 
     public function destroyImage(Car $car, int $image)
     {
+        $this->authorize('update', $car);
+
         $carImage = $car->images()->findOrFail($image);
 
         if (str_starts_with($carImage->image_path, '/storage/')) {
