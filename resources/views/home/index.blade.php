@@ -100,7 +100,7 @@
           {{-- @for($i = 0; $i < 15; $i++) --}}
           @foreach($cars as $car)
            {{-- <x-car-item /> --}}
-           <x-car-item :$car/>
+           <x-car-item :$car :isInWatchlist="$car->is_in_watchlist" />
           @endforeach
           {{-- @endfor --}}
         </div>

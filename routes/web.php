@@ -36,6 +36,10 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [LoginController::class, 'destroy'])
         ->name('logout');
+
+    Route::post('/car/{car}/watchlist', [CarController::class, 'toggleWatchlist'])
+        ->name('car.watchlist.toggle');
+
 });
 
 Route::middleware('guest')->group(function () {

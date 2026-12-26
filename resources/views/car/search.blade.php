@@ -146,7 +146,7 @@
                         @endif
                         <div class="car-items-listing">
                             @foreach($cars as $car)
-                            <x-car-item :$car/>
+                            <x-car-item :$car :isInWatchlist="$car->is_in_watchlist" />
                             @endforeach
                         </div>
                         {{ $cars->onEachSide(1)->links('pagination') }}

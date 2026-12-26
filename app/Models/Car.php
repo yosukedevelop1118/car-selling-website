@@ -90,8 +90,7 @@ class Car extends Model
 
     public function favouredUsers():BelongsToMany
     {
-        return $this->belongsToMany(User::class, table:'favourite_cars')
-        ->withTimestamps();
+        return $this->belongsToMany(User::class, table:'favourite_cars');
     }
 
     public function getCreateDate():string
