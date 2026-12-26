@@ -4,6 +4,7 @@ use App\Http\Controllers\CarController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\SignupController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -34,6 +35,11 @@ Route::middleware('auth')->group(function () {
     Route::delete('/car/{car}/images/{image}', [CarController::class, 'destroyImage'])
         ->name('car.images.destroy');
 
+    Route::get('/profile', [ProfileController::class, 'edit'])
+    ->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
     Route::post('/logout', [LoginController::class, 'destroy'])
         ->name('logout');
 
@@ -48,6 +54,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 });
+
 
 Route::get('/car/{car}', [CarController::class, 'show'])
     ->name('car.show');

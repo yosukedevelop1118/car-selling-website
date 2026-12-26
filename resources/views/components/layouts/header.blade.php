@@ -36,6 +36,9 @@
                             <a href="{{ route('car.watchlist') }}">My Favourite Cars</a>
                         </li>
                         <li>
+                            <a href="{{ route('profile.edit') }}">Profile</a>
+                        </li>
+                        <li>
                             <form action="{{ route('logout') }}" method="post">
                                 @csrf
                                 <button>Logout</button>
