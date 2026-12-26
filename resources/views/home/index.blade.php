@@ -108,14 +108,17 @@
     <section>
       <div class="container">
         <h2>Latest Added Cars</h2>
-        <div class="car-items-listing">
-          {{-- @for($i = 0; $i < 15; $i++) --}}
-          @foreach($cars as $car)
-           {{-- <x-car-item /> --}}
-           <x-car-item :$car :isInWatchlist="$car->is_in_watchlist" />
-          @endforeach
-          {{-- @endfor --}}
-        </div>
+        @if ($cars->isEmpty())
+            <p class="text-center">
+                There are no cars yet.
+            </p>
+        @else
+            <div class="car-items-listing">
+                @foreach ($cars as $car)
+                    <x-car-item :$car :isInWatchlist="$car->is_in_watchlist" />
+                @endforeach
+            </div>
+        @endif
       </div>
     </section>
     {{-- New Cars --}}
