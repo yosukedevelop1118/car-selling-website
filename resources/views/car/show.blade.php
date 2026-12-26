@@ -180,7 +180,13 @@
                         </div>
                     </div>
 
-                    <a href="tel:{{\Illuminate\Support\Str::mask($car->phone, '*', -3)}}" class="car-details-phone">
+                    {{-- <a href="tel:{{\Illuminate\Support\Str::mask($car->phone, '*', -3)}}" class="car-details-phone"></a> --}}
+                    <button
+                        type="button"
+                        class="car-details-phone"
+                        data-phone-url="{{ route('car.phone', $car) }}"
+                        style="background: transparent; color: inherit; cursor: pointer; font: inherit; width: 100%;"
+                        >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -196,11 +202,48 @@
                             />
                         </svg>
 
-                        {{\Illuminate\Support\Str::mask($car->phone, '*', -3)}}
-                        <span class="car-details-phone-view">view full number</span>
-                    </a>
+                        <span data-phone-text>
+                            {{ \Illuminate\Support\Str::mask($car->phone, '*', -3) }}
+                        </span>
+                        <span class="car-details-phone-view" data-phone-view>
+                            view full number
+                        </span>
+                    </button>
+                    {{-- </a> --}}
                 </div>
             </div>
         </div>
+        <script>
+            document.querySelector('[data-phone-url]')?.addEventListener('click', async function () {
+                if (this.dataset.phone) {
+                    window.location.href = 'tel:' + this.dataset.phone;
+                    return;
+                }
+
+                this.disabled = true;
+
+                try {
+                    const response = await fetch(this.dataset.phoneUrl, {
+                        headers: {
+                            Accept: 'application/json',
+                        },
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Phone number could not be loaded');
+                    }
+
+                    const data = await response.json();
+
+                    this.dataset.phone = data.phone;
+                    this.querySelector('[data-phone-text]').textContent = data.phone;
+                    this.querySelector('[data-phone-view]')?.remove();
+                } catch (error) {
+                    this.querySelector('[data-phone-view]').textContent = 'try again';
+                } finally {
+                    this.disabled = false;
+                }
+            });
+        </script>
     </main>
 </x-app-layout>

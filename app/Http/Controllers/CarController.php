@@ -321,4 +321,16 @@ class CarController extends Controller
                 : 'Car removed from your favourite cars'
         );
     }
+
+    public function phone(Car $car)
+    {
+        if (Gate::denies('view', $car)) {
+            abort(404);
+        }
+
+        return response()->json([
+            'phone' => $car->phone,
+        ]);
+    }
+
 }

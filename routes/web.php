@@ -55,6 +55,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 });
 
-
+Route::get('/car/{car}/phone', [CarController::class, 'phone'])
+    ->name('car.phone');
 Route::get('/car/{car}', [CarController::class, 'show'])
     ->name('car.show');
