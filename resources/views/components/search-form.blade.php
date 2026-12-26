@@ -24,10 +24,26 @@
               <x-car-type-select />
             </div>
             <div>
-              <input type="number" placeholder="Year From" name="year_from" />
+              <input
+                type="number"
+                placeholder="Year From"
+                name="year_from"
+                min="1980"
+                max="{{ now()->year }}"
+                step="1"
+                inputmode="numeric"
+                />
             </div>
             <div>
-              <input type="number" placeholder="Year To" name="year_to" />
+              <input
+                type="number"
+                placeholder="Year To"
+                name="year_to"
+                min="1980"
+                max="{{ now()->year }}"
+                step="1"
+                inputmode="numeric"
+                />
             </div>
             <div>
               <input type="number" name="price_from" placeholder="Price From" />

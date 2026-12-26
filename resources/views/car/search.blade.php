@@ -80,8 +80,26 @@
                                     <div class="form-group">
                                         <label class="mb-medium">Year</label>
                                         <div class="flex gap-1">
-                                            <input type="number" placeholder="Year From" name="year_from" value="{{ request('year_from') }}" />
-                                            <input type="number" placeholder="Year To" name="year_to" value="{{ request('year_to') }}" />
+                                            <input
+                                                type="number"
+                                                placeholder="Year From"
+                                                name="year_from"
+                                                value="{{ request('year_from') }}"
+                                                min="1980"
+                                                max="{{ now()->year }}"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
+                                            <input
+                                                type="number"
+                                                placeholder="Year To"
+                                                name="year_to"
+                                                value="{{ request('year_to') }}"
+                                                min="1980"
+                                                max="{{ now()->year }}"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
                                         </div>
                                     </div>
 
