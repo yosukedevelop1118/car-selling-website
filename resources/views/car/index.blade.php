@@ -35,6 +35,7 @@
                                         <td>{{ $car->getCreateDate() }}</td>
                                         <td>{{ $car->published_at ? 'Yes' : 'No' }}</td>
                                         <td>
+                                        @can('update', $car)
                                             <a
                                             href="{{ route('car.edit', $car) }}"
                                                 class="btn btn-edit inline-flex items-center"
@@ -56,15 +57,16 @@
                                                 edit
                                             </a>
                                             
+                                            
                                             <a
-                                                href="{{ route('car.images', $car) }}"
-                                                class="btn btn-edit inline-flex items-center"
-                                                >
-                                                <svg
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                fill="none"
-                                                viewBox="0 0 24 24"
-                                                stroke-width="1.5"
+                                            href="{{ route('car.images', $car) }}"
+                                            class="btn btn-edit inline-flex items-center"
+                                            >
+                                            <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            fill="none"
+                                            viewBox="0 0 24 24"
+                                            stroke-width="1.5"
                                                 stroke="currentColor"
                                                 style="width: 12px; margin-right: 5px"
                                                 >
@@ -76,7 +78,9 @@
                                             </svg>
                                             images
                                         </a>
-                                        
+                                        @endcan
+
+                                        @can('delete', $car)
                                             <form action="{{ route('car.destroy', $car) }}" method="POST" class=" inline-flex items-center"
                                                 onsubmit="return confirm('Delete this car?')">
                                                 @csrf
@@ -92,6 +96,7 @@
                                                     delete
                                                 </button>
                                             </form>
+                                        @endcan
                                         </td>
                                     </tr>
                                     @empty
