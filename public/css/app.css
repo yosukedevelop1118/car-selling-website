@@ -1140,12 +1140,17 @@ a.pagination-item:hover {
   font-size: 20px;
 }
 
-.page-login .social-auth-buttons {
-  margin-top: 1rem;
+.page-login .social-auth-buttons,
+.page-signup .social-auth-buttons {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1rem;
 }
 
-.page-login .social-auth-buttons .btn {
-  font-size: 16px;
+.page-login .social-auth-buttons .btn,
+.page-signup .social-auth-buttons .btn {
+    font-size: 16px;
+    text-align: center;
 }
 
 .login-text-dont-have-account {

@@ -10,6 +10,7 @@ use App\Http\Controllers\EmailVerificationPromptController;
 use App\Http\Controllers\NewPasswordController;
 use App\Http\Controllers\PasswordResetLinkController;
 use App\Http\Controllers\VerifyEmailController;
+use App\Http\Controllers\SocialLoginController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
@@ -84,6 +85,14 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/reset-password', [NewPasswordController::class, 'store'])
         ->name('password.update');
+
+    Route::get('/auth/{provider}/redirect', [SocialLoginController::class, 'redirect'])
+    ->whereIn('provider', ['google', 'github'])
+    ->name('social.redirect');
+
+    Route::get('/auth/{provider}/callback', [SocialLoginController::class, 'callback'])
+        ->whereIn('provider', ['google', 'github'])
+        ->name('social.callback');
 });
 
 Route::get('/car/{car}/phone', [CarController::class, 'phone'])
