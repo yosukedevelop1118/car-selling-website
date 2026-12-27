@@ -80,16 +80,50 @@
                                     <div class="form-group">
                                         <label class="mb-medium">Year</label>
                                         <div class="flex gap-1">
-                                            <input type="number" placeholder="Year From" name="year_from" value="{{ request('year_from') }}" />
-                                            <input type="number" placeholder="Year To" name="year_to" value="{{ request('year_to') }}" />
+                                            <input
+                                                type="number"
+                                                placeholder="Year From"
+                                                name="year_from"
+                                                value="{{ request('year_from') }}"
+                                                min="1980"
+                                                max="{{ now()->year }}"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
+                                            <input
+                                                type="number"
+                                                placeholder="Year To"
+                                                name="year_to"
+                                                value="{{ request('year_to') }}"
+                                                min="1980"
+                                                max="{{ now()->year }}"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
                                         </div>
                                     </div>
 
                                     <div class="form-group">
                                         <label class="mb-medium">Price</label>
                                         <div class="flex gap-1">
-                                            <input type="number" placeholder="Price From" name="price_from" value="{{ request('price_from') }}" />
-                                            <input type="number" placeholder="Price To" name="price_to" value="{{ request('price_to') }}" />
+                                            <input
+                                                type="number"
+                                                placeholder="Price From"
+                                                name="price_from"
+                                                value="{{ request('price_from') }}"
+                                                min="0"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
+                                            <input
+                                                type="number"
+                                                placeholder="Price To"
+                                                name="price_to"
+                                                value="{{ request('price_to') }}"
+                                                min="0"
+                                                step="1"
+                                                inputmode="numeric"
+                                            />
                                         </div>
                                     </div>
 
@@ -146,7 +180,7 @@
                         @endif
                         <div class="car-items-listing">
                             @foreach($cars as $car)
-                            <x-car-item :$car/>
+                            <x-car-item :$car :isInWatchlist="$car->is_in_watchlist" />
                             @endforeach
                         </div>
                         {{ $cars->onEachSide(1)->links('pagination') }}

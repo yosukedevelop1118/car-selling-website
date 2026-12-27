@@ -11,7 +11,7 @@ class EnsureUserHasPhone
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user() && blank($request->user()->phone)) {
-            return redirect()->route('car.index')
+            return redirect()->route('profile.edit')
                 ->with('error', 'Please add your phone number before adding a car');
         }
 

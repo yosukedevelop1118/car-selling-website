@@ -108,12 +108,13 @@ class CarController extends Controller
 
     public function show(Car $car)
     {
-        // if (! $car->published_at || $car->published_at->isFuture()) {
-        //     abort(404);
-        // }
         if (Gate::denies('view', $car)) {
             abort(404);
         }
+
+        $car->is_in_watchlist = $car->favouredUsers()
+            ->where('users.id', auth()->id())
+            ->exists();
 
         return view('car.show', ['car' => $car]);
     }
@@ -189,6 +190,10 @@ class CarController extends Controller
         $query = Car::select('cars.*')
             ->where('published_at', '<', now())
             ->with(['primaryImage', 'city', 'maker', 'model', 'carType', 'fuelType'])
+            ->withExists([
+                'favouredUsers as is_in_watchlist' => fn ($query) =>
+                    $query->where('users.id', auth()->id()),
+            ])
             ->when($request->filled('maker_id'), fn ($q) => $q->where('maker_id', $request->integer('maker_id')))
             ->when($request->filled('model_id'), fn ($q) => $q->where('model_id', $request->integer('model_id')))
             ->when($request->filled('car_type_id'), fn ($q) => $q->where('car_type_id', $request->integer('car_type_id')))
@@ -296,4 +301,36 @@ class CarController extends Controller
         return redirect()->route('car.images', $car)
             ->with('success', 'Image deleted successfully');
     }
+
+    public function toggleWatchlist(Request $request, Car $car)
+    {
+        if (Gate::denies('view', $car)) {
+            abort(404);
+        }
+
+        $result = $request->user()
+            ->favouriteCars()
+            ->toggle($car->id);
+
+        $added = ! empty($result['attached']);
+
+        return back()->with(
+            'success',
+            $added
+                ? 'Car added to your favourite cars'
+                : 'Car removed from your favourite cars'
+        );
+    }
+
+    public function phone(Car $car)
+    {
+        if (Gate::denies('view', $car)) {
+            abort(404);
+        }
+
+        return response()->json([
+            'phone' => $car->phone,
+        ]);
+    }
+
 }

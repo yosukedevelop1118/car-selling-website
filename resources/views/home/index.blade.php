@@ -17,7 +17,13 @@
                 multiple search criteria: Maker, Model, Year, Price Range, Car
                 Type, etc...
               </p>
-              <button class="btn btn-hero-slider">Find the car</button>
+              <a
+                  href="{{ route('car.search') }}"
+                  class="btn btn-hero-slider"
+                  style="display: inline-block; text-decoration: none;"
+              >
+                  Find the car
+              </a>
             </div>
           </div>
           <div class="slide-image">
@@ -40,7 +46,13 @@
                 upload photos and the perfect buyer will find it...
               </p>
 
-              <button class="btn btn-hero-slider">Add Your Car</button>
+              <a
+                  href="{{ route('car.create') }}"
+                  class="btn btn-hero-slider"
+                  style="display: inline-block; text-decoration: none;"
+              >
+                  Add Your Car
+              </a>
             </div>
           </div>
           <div class="slide-image">
@@ -96,14 +108,17 @@
     <section>
       <div class="container">
         <h2>Latest Added Cars</h2>
-        <div class="car-items-listing">
-          {{-- @for($i = 0; $i < 15; $i++) --}}
-          @foreach($cars as $car)
-           {{-- <x-car-item /> --}}
-           <x-car-item :$car/>
-          @endforeach
-          {{-- @endfor --}}
-        </div>
+        @if ($cars->isEmpty())
+            <p class="text-center">
+                There are no cars yet.
+            </p>
+        @else
+            <div class="car-items-listing">
+                @foreach ($cars as $car)
+                    <x-car-item :$car :isInWatchlist="$car->is_in_watchlist" />
+                @endforeach
+            </div>
+        @endif
       </div>
     </section>
     {{-- New Cars --}}

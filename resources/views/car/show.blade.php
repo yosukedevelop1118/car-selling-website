@@ -120,22 +120,11 @@
                     <div class="flex items-center justify-between">
                         <p class="car-details-price">${{ $car->price }}</p>
 
-                        <button class="btn-heart">
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke-width="1.5"
-                                stroke="currentColor"
-                                style="width: 20px"
-                            >
-                                <path
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"
-                                />
-                            </svg>
-                        </button>
+                        <x-favourite-button
+                        :$car
+                        :isInWatchlist="$car->is_in_watchlist"
+                        :size="20"
+                        />
                     </div>
 
                     <hr />
@@ -191,7 +180,13 @@
                         </div>
                     </div>
 
-                    <a href="tel:{{\Illuminate\Support\Str::mask($car->phone, '*', -3)}}" class="car-details-phone">
+                    {{-- <a href="tel:{{\Illuminate\Support\Str::mask($car->phone, '*', -3)}}" class="car-details-phone"></a> --}}
+                    <button
+                        type="button"
+                        class="car-details-phone"
+                        data-phone-url="{{ route('car.phone', $car) }}"
+                        style="background: transparent; color: inherit; cursor: pointer; font: inherit; width: 100%;"
+                        >
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
@@ -207,11 +202,48 @@
                             />
                         </svg>
 
-                        {{\Illuminate\Support\Str::mask($car->phone, '*', -3)}}
-                        <span class="car-details-phone-view">view full number</span>
-                    </a>
+                        <span data-phone-text>
+                            {{ \Illuminate\Support\Str::mask($car->phone, '*', -3) }}
+                        </span>
+                        <span class="car-details-phone-view" data-phone-view>
+                            view full number
+                        </span>
+                    </button>
+                    {{-- </a> --}}
                 </div>
             </div>
         </div>
+        <script>
+            document.querySelector('[data-phone-url]')?.addEventListener('click', async function () {
+                if (this.dataset.phone) {
+                    window.location.href = 'tel:' + this.dataset.phone;
+                    return;
+                }
+
+                this.disabled = true;
+
+                try {
+                    const response = await fetch(this.dataset.phoneUrl, {
+                        headers: {
+                            Accept: 'application/json',
+                        },
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Phone number could not be loaded');
+                    }
+
+                    const data = await response.json();
+
+                    this.dataset.phone = data.phone;
+                    this.querySelector('[data-phone-text]').textContent = data.phone;
+                    this.querySelector('[data-phone-view]')?.remove();
+                } catch (error) {
+                    this.querySelector('[data-phone-view]').textContent = 'try again';
+                } finally {
+                    this.disabled = false;
+                }
+            });
+        </script>
     </main>
 </x-app-layout>

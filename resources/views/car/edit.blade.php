@@ -3,6 +3,12 @@
         <div class="container-small">
             <h1 class="car-details-page-title">Edit car</h1>
 
+            <p>
+                <a href="{{ route('car.images', $car) }}">
+                    Manage your images from here
+                </a>
+            </p>
+
             <form
                 action="{{ route('car.update', $car) }}"
                 method="POST"
