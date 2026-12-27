@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Auth\Events\Registered;
 
 class SignupController extends Controller
 {
@@ -21,7 +22,7 @@ class SignupController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
-            'phone' => ['required', 'string', 'max:255'],
+            'phone' => ['required', 'string', 'max:255', 'unique:users,phone'],
         ], [
             'email.unique' => 'このメールアドレスは既に登録されています',
             'password.confirmed' => 'パスワード確認が一致しません',
@@ -29,6 +30,7 @@ class SignupController extends Controller
             'required' => '必須の項目です',
             'email.email' => 'メールアドレスの形式で入力してください',
             'max' => ':max文字以内で入力してください',
+            'phone.unique' => 'この電話番号は既に登録されています',
         ]);
 
         $user = User::create([
@@ -38,10 +40,12 @@ class SignupController extends Controller
             'password' => $data['password'],
         ]);
 
+        event(new Registered($user));
+
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('car.index')
-            ->with('success', 'Welcome! Your account was created successfully');
+        return redirect()->route('verification.notice')
+            ->with('success', 'Welcome! Please verify your email address.');
     }
 }
