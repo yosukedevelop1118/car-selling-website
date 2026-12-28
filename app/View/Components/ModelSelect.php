@@ -2,7 +2,7 @@
 
 namespace App\View\Components;
 
-use App\Models\Model as CarModel;
+use App\Support\CarFilterOptions;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -14,7 +14,7 @@ class ModelSelect extends Component
     public function __construct(
         public int|string|null $selectedValue = null,
     ) {
-        $this->models = CarModel::query()->orderBy('name')->get();
+        $this->models = CarFilterOptions::all()['models'];
     }
 
     public function render(): View|Closure|string

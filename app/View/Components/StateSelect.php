@@ -2,7 +2,7 @@
 
 namespace App\View\Components;
 
-use App\Models\State;
+use App\Support\CarFilterOptions;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -17,7 +17,7 @@ class StateSelect extends Component
         public int|string|null $selectedValue = null,
     )
     {
-        $this->states = State::query()->orderBy('name')->get();
+        $this->states = CarFilterOptions::all()['states'];
     }
 
     /**

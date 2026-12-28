@@ -118,7 +118,7 @@
 
                 <div class="car-details card">
                     <div class="flex items-center justify-between">
-                        <p class="car-details-price">${{ $car->price }}</p>
+                        <p class="car-details-price">{{ format_price($car->price) }}</p>
 
                         <x-favourite-button
                         :$car

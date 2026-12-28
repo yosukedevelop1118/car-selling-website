@@ -2,7 +2,7 @@
 
 namespace App\View\Components;
 
-use App\Models\FuelType;
+use App\Support\CarFilterOptions;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -16,7 +16,7 @@ class FuelTypeSelect extends Component
     public function __construct(
         public int|string|null $selectedValue = null,
     ) {
-        $this->fuel_types = FuelType::query()->orderBy('name')->get();
+        $this->fuel_types = CarFilterOptions::all()['fuel_types'];
     }
 
     /**
