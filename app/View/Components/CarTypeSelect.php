@@ -2,7 +2,7 @@
 
 namespace App\View\Components;
 
-use App\Models\CarType;
+use App\Support\CarFilterOptions;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -16,7 +16,7 @@ class CarTypeSelect extends Component
     public function __construct(
         public int|string|null $selectedValue = null,
     ) {
-        $this->car_types = CarType::query()->orderBy('name')->get();
+        $this->car_types = CarFilterOptions::all()['car_types'];
     }
 
     /**

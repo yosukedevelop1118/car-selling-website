@@ -2,7 +2,7 @@
 
 namespace App\View\Components;
 
-use App\Models\City;
+use App\Support\CarFilterOptions;
 use Closure;
 use Illuminate\Contracts\View\View;
 use Illuminate\View\Component;
@@ -17,7 +17,7 @@ class CitySelect extends Component
         public int|string|null $selectedValue = null,
     )
     {
-        $this->cities = City::query()->orderBy('name')->get();
+        $this->cities = CarFilterOptions::all()['cities'];
     }
 
     /**
